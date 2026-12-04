@@ -1,890 +1,411 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arkan Hussain | Data Engineer & Data Analyst</title>
-<meta name="description"  content="Arkan Hussain — Data Engineer specializing in SQL Server, ETL/ELT pipelines, and analytics. Python, PySpark, Kafka, Airflow, dbt, Power BI, Tableau, PostgreSQL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily:  {
-          sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui'],
-          mono: ['"Fira Code"', 'ui-monospace', 'monospace'],
-        }
-      }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f9f5">
+  <meta name="description" content="Arkan Hussain, Data Engineer in New Delhi. Explore his transport delay prediction pipeline, NYC trip warehouse, and current advisor onboarding work.">
+  <title>Arkan Hussain — Data Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f9f5;
+      --panel: #f1f1e9;
+      --ink: #242621;
+      --muted: #585c54;
+      --line: #d6d8cf;
+      --accent: #ac4423;
+      --orange: #d2764e;
+      --pale-orange: #ffb18d;
+      --dark: #262923;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     }
-  }
-</script>
-<style>
-  html { scroll-behavior: smooth; }
-  body { background-color: #070b14; font-family: "IBM Plex Sans", sans-serif; -webkit-font-smoothing: antialiased; }
-  code, .font-mono { font-family: "Fira Code", monospace; }
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #0d1525; }
-  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(34,211,238,0.3); }
-  ::selection { background: rgba(34,211,238,0.2); color: #e2e8f0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p, figure, dl, dd, ol, ul { margin: 0; }
+    h1, h2, h3, h4 { line-height: 1.1; text-wrap: balance; }
+    h1, h2, h3 { font-weight: 600; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px;
+    }
+    .feature :focus-visible { outline-color: var(--pale-orange); }
+    .skip { position: absolute; left: 1rem; top: 0; transform: translateY(-150%); z-index: 5; padding: .7rem 1rem; background: var(--ink); color: white; }
+    .skip:focus { top: .5rem; transform: none; }
+    .wrap { width: min(76rem, 88%); margin-inline: auto; }
+    .mono, .label, .dates, .stack { font-family: var(--mono); }
+    .label { font-size: .77rem; font-weight: 600; letter-spacing: .11em; line-height: 1.45; text-transform: uppercase; }
+    .site-head { border-bottom: 1px solid var(--line); }
+    .nav-bar, .brand, .nav-links, .actions, .button, .located, .project-heading, .case-tools, .foot-links { display: flex; align-items: center; }
+    .nav-bar { min-height: 4.8rem; justify-content: space-between; gap: 1rem; }
+    .brand { text-decoration: none; gap: .72rem; font-size: 1.04rem; font-weight: 670; letter-spacing: -.03em; white-space: nowrap; }
+    .brand-icon { width: 1.94rem; height: 1.94rem; display: grid; place-items: center; background: var(--ink); border-radius: .33rem; }
+    .brand-stack { position: relative; width: 1rem; height: .86rem; }
+    .brand-stack i { position: absolute; top: 0; left: .06rem; width: .84rem; height: .45rem; transform: rotate(-27deg) skewX(32deg); background: #ee966e; border: 1px solid #272922; }
+    .brand-stack i:first-child { top: .42rem; }
+    .brand-stack i:nth-child(2) { top: .21rem; }
+    .nav-links { gap: clamp(1.2rem, 2.6vw, 2.6rem); }
+    .nav-links a { text-decoration: none; padding: .4rem 0; font-size: .94rem; }
+    .nav-links .nav-contact { display: inline-flex; align-items: center; gap: .55rem; padding: .43rem .85rem; border: 1px solid #bdbfb5; border-radius: .3rem; }
+    .nav-links a:hover, .profile:hover, .foot-links a:hover { color: var(--accent); }
+    .envelope { display: inline-block; position: relative; width: .88rem; height: .66rem; border: 1.4px solid currentColor; border-radius: 2px; overflow: hidden; }
+    .envelope::before { content: ""; position: absolute; width: .56rem; height: .56rem; top: -.33rem; left: .07rem; transform: rotate(45deg); border: solid currentColor; border-width: 0 1px 1px 0; }
 
-  @keyframes fadeUp { from { opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
-  .reveal { opacity: 0; }
-  .reveal.in-view { animation: fadeUp .7s ease forwards; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.8rem, 4.6vw, 4.6rem); }
+    .role { color: var(--accent); display: flex; align-items: center; gap: .65rem; font-size: .83rem; }
+    .role::before { content: ""; width: 1.65rem; height: 2px; background: var(--accent); }
+    h1 { margin-top: 1rem; font-size: clamp(4.6rem, 7.7vw, 7.25rem); letter-spacing: -.077em; line-height: .89; }
+    h1 span { display: block; }
+    .intro { max-width: 30.5rem; color: #4f534a; margin-top: 1.45rem; font-size: clamp(1.06rem, 1.32vw, 1.2rem); line-height: 1.52; text-wrap: pretty; }
+    .actions { flex-wrap: wrap; gap: .65rem; margin-top: 1.55rem; }
+    .button { justify-content: center; gap: .62rem; border: 1px solid #b6b9ad; border-radius: .34rem; padding: .72rem 1.05rem; text-decoration: none; font-size: .94rem; font-weight: 600; line-height: 1.35; min-height: 44px; }
+    .button:hover { background: #e9ebe2; border-color: var(--ink); }
+    .button.primary { background: #af4523; border-color: #af4523; color: white; }
+    .button.primary:hover { background: #913818; border-color: #913818; }
+    .grid-icon { width: .85rem; height: .85rem; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; }
+    .grid-icon i { border: 1.2px solid currentColor; border-radius: 1px; }
+    .file-icon { position: relative; width: .7rem; height: .91rem; border: 1.3px solid currentColor; border-radius: 1px; }
+    .file-icon::after { content: ""; position: absolute; left: 16%; right: 16%; top: 38%; height: 35%; border-block: 1px solid currentColor; }
+    .build { background: var(--panel); border: 1px solid #cdd0c3; border-radius: .43rem; min-width: 0; overflow: hidden; }
+    .blueprint {
+      position: relative; padding: 1.4rem 1.55rem .3rem;
+      background-image: radial-gradient(#c1c3b6 .8px, transparent .85px);
+      background-size: 15px 15px; background-position: 6px 6px;
+    }
+    .drawing-label { display: inline-flex; align-items: center; gap: .52rem; padding: .21rem .46rem; background: var(--panel); color: #484d41; border: 1px solid #c3c6b9; border-radius: 2px; }
+    .drawing-label::before { content: ""; width: .46rem; height: .46rem; border-radius: 50%; background: var(--accent); }
+    .diagram { position: relative; margin: .65rem auto .1rem; width: 100%; max-width: 32rem; }
+    .diagram img { display: block; width: 100%; height: auto; }
+    .stage { position: absolute; left: 64%; transform: translateY(-50%); font: 600 clamp(.81rem,1.15vw,1rem)/1.25 var(--mono); background: var(--panel); padding: .12rem .2rem; }
+    .stage.api { top: 16%; }
+    .stage.worker { top: 44.5%; }
+    .stage.db { top: 73%; }
+    .build-caption { border-top: 1px solid #cdd0c3; padding: .92rem 1.45rem 1rem; }
+    .build-caption strong { display: block; font-size: clamp(1.1rem, 1.7vw, 1.35rem); font-weight: 600; letter-spacing: -.035em; }
+    .build-caption span { display: block; margin-top: .15rem; font-size: .88rem; color: var(--muted); }
 
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1 !important; animation: none !important; }
-    * { scroll-behavior: auto !important; }
-  }
-
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 2px solid #22d3ee;
-    outline-offset: 2px;
-  }
-</style>
+    .projects { padding-top: clamp(2.2rem, 4vw, 3.3rem); border-top: 1px solid var(--line); }
+    .project-heading { justify-content: space-between; gap: 1rem; margin-bottom: 1.45rem; }
+    h2 { font-size: clamp(2.2rem, 4vw, 3.45rem); letter-spacing: -.062em; }
+    .profile { display: inline-flex; align-items: center; gap: .55rem; font-size: .88rem; text-decoration: none; border-bottom: 1px solid #aaa99d; }
+    .code-icon { font: 600 .86em var(--mono); color: var(--accent); }
+    .feature { background: var(--dark); color: #fafaf3; border: 1px solid #282b25; border-radius: .5rem; overflow: hidden; }
+    .case-main { display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(2rem,5vw,4.7rem); padding: clamp(1.45rem,3.15vw,3rem); align-items: center; }
+    .feature .label { color: var(--pale-orange); }
+    .flag { display: flex; align-items: center; gap: .55rem; }
+    .flag::before { content: ""; width: .48rem; height: .48rem; background: currentColor; }
+    .feature h3 { margin-top: 1rem; font-size: clamp(2.1rem,3.55vw,3.6rem); letter-spacing: -.055em; line-height: 1.04; }
+    .feature-copy { margin-top: 1rem; color: #d2d5ca; max-width: 35rem; }
+    .results { display: flex; column-gap: clamp(1rem,3vw,3rem); margin-top: 1.8rem; }
+    .result { display: flex; flex-direction: column-reverse; gap: .15rem; }
+    .result + .result { border-left: 1px solid #575c50; padding-left: clamp(1rem,3vw,3rem); }
+    .result dd { font-size: clamp(1.55rem,2.65vw,2.5rem); font-weight: 550; letter-spacing: -.055em; line-height: 1.15; }
+    .result dt { font-size: .84rem; color: #c4c8bb; }
+    .workflow { padding: clamp(1rem,2vw,1.6rem); background: #2e322b; border: 1px solid #51564b; border-radius: .35rem; }
+    .workflow figcaption { color: #d5d9ca; font: .77rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .10em; margin-bottom: 1.05rem; }
+    .flow { list-style: none; padding: 0; }
+    .flow li { position: relative; display: flex; align-items: center; gap: .85rem; }
+    .flow li + li { margin-top: 1.15rem; }
+    .flow li + li::before { position: absolute; content: ""; left: 1.15rem; top: -.95rem; width: 1px; height: .7rem; background: #858b7b; }
+    .flow li + li::after { position: absolute; content: ""; left: calc(1.15rem - 2px); top: -.43rem; width: 5px; height: 5px; border: solid #a4ac99; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+    .node { flex: 0 0 2.35rem; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #7b806e; background: #393d32; border-radius: .28rem; color: #efb392; }
+    .flow strong, .flow small { display: block; }
+    .flow strong { font-size: 1rem; line-height: 1.3; font-weight: 550; }
+    .flow small { color: #c8cebf; font-size: .83rem; line-height: 1.4; }
+    .stream-icon, .cpu, .disk { position: relative; display: block; width: 1.06rem; height: .85rem; }
+    .stream-icon { background: linear-gradient(currentColor,currentColor) left 0 top 1px / 75% 1.5px no-repeat, linear-gradient(currentColor,currentColor) right center / 90% 1.5px no-repeat, linear-gradient(currentColor,currentColor) left bottom 1px / 65% 1.5px no-repeat; }
+    .cpu { width: .88rem; height: .88rem; border: 1px solid currentColor; outline: 1px dashed currentColor; outline-offset: 2px; }
+    .cpu::after { content: ""; position: absolute; inset: 24%; border: 1px solid currentColor; }
+    .disk { border: 1px solid currentColor; border-radius: 48% / 20%; }
+    .disk::before, .disk::after { content: ""; position: absolute; top: 0; left: -1px; right: -1px; height: 32%; border: 1px solid currentColor; border-radius: 50%; }
+    .disk::after { top: 40%; border-top: 0; border-radius: 0 0 50% 50%; }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .expand summary { display: flex; gap: .8rem; justify-content: space-between; align-items: center; line-height: 1.5; }
+    .plus { position: relative; flex: 0 0 1rem; width: 1rem; height: 1rem; }
+    .plus::before, .plus::after { position: absolute; inset: calc(50% - .75px) 1px auto; content: ""; height: 1.5px; background: currentColor; }
+    .plus::after { transform: rotate(90deg); }
+    details[open] > summary .plus::after { opacity: 0; }
+    .engineering { border-top: 1px solid #505549; }
+    .engineering summary, .engineering .decision { padding-inline: clamp(1.45rem,3.15vw,3rem); }
+    .engineering summary { font-size: .94rem; padding-block: .85rem; color: #f5f6ed; }
+    .engineering summary:focus-visible { outline-offset: -4px; }
+    .engineering summary:hover { background: #30342d; }
+    .decision { max-width: 58rem; padding-block: .25rem 1.3rem; color: #d2d5ca; }
+    .decision p + p { margin-top: .6rem; }
+    .secondary { display: grid; grid-template-columns: 1fr 1.48fr; gap: clamp(2rem,5vw,5rem); padding: 2.35rem .1rem; }
+    .secondary .label { color: var(--accent); }
+    .secondary h3 { margin-top: .65rem; font-size: clamp(1.7rem,2.7vw,2.6rem); letter-spacing: -.05em; }
+    .secondary p { color: var(--muted); }
+    .secondary p strong { color: var(--ink); }
+    .stack { font-size: .81rem; line-height: 1.7; }
+    .secondary .stack { margin-top: .7rem; color: var(--accent); }
+    .more { border-block: 1px solid var(--line); }
+    .more > summary { padding: 1rem 0; }
+    .more > summary:hover { color: var(--accent); }
+    .more strong { font-weight: 600; }
+    .archive { list-style: none; padding: 0; }
+    .archive li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.48fr; gap: clamp(2rem,5vw,5rem); padding-block: 1.2rem; }
+    .archive h4 { font-size: 1.04rem; line-height: 1.45; letter-spacing: -.02em; }
+    .archive p { color: var(--muted); }
+    .section { margin-top: clamp(3.4rem,6vw,5.6rem); }
+    .section > h2 { margin-bottom: 1.65rem; }
+    .job { display: grid; grid-template-columns: minmax(10.5rem,.7fr) 2.3fr; gap: 2rem; border-top: 1px solid var(--line); padding: 1.55rem 0; }
+    .dates { color: var(--muted); font-size: .88rem; line-height: 1.55; padding-top: .23rem; }
+    .job.current .dates { color: var(--accent); }
+    .job h3, .education h3 { font-size: clamp(1.35rem,2.1vw,1.85rem); letter-spacing: -.045em; }
+    .employer { color: var(--accent); margin-top: .3rem; font-weight: 550; font-size: 1rem; }
+    .job-copy { color: var(--muted); max-width: 50rem; }
+    .job-copy p, .job-copy ul { margin-top: .85rem; }
+    .job-copy ul { padding-left: 1.16rem; }
+    .job-copy li { padding-left: .2rem; }
+    .job-copy li::marker { color: var(--accent); }
+    .job-copy li + li { margin-top: .45rem; }
+    .background { display: grid; grid-template-columns: 1.5fr 1fr; align-items: start; gap: clamp(2.5rem,7vw,7rem); border-top: 1px solid var(--line); padding-top: 2.5rem; }
+    .skills h2, .education h2 { margin-bottom: 1.6rem; }
+    .skill-row { border-top: 1px solid var(--line); display: grid; grid-template-columns: .72fr 1.6fr; gap: 1.25rem; padding: .8rem 0; }
+    .skill-row dt { font-weight: 610; }
+    .skill-row dd { color: var(--muted); }
+    .education .dates { display: block; margin-bottom: .55rem; }
+    .education h3 { line-height: 1.18; }
+    .education p { color: var(--muted); margin-top: .55rem; }
+    .contact { border-top: 1px solid var(--line); background: #eeefe7; margin-top: 4.4rem; padding: clamp(2.5rem,5vw,4.6rem) 0; }
+    .contact-inner { display: grid; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 2rem; }
+    .contact h2 { font-size: clamp(1.95rem,3.7vw,3.1rem); }
+    .email { display: inline-block; margin-top: .7rem; font-size: clamp(1rem,2vw,1.45rem); color: var(--accent); overflow-wrap: anywhere; }
+    .contact-more { justify-self: end; }
+    .located { font-family: var(--mono); color: var(--muted); font-size: .81rem; margin-bottom: .55rem; }
+    .foot-links { flex-wrap: wrap; gap: .55rem 1.05rem; font-size: .93rem; }
+    .foot-links a { padding-block: .15rem; }
+    @media (min-width: 105rem) { .hero { padding-block: 4.3rem; } }
+    @media (max-width: 58rem) {
+      .wrap { width: 91%; }
+      .hero { gap: 2rem; grid-template-columns: 1fr .98fr; }
+      h1 { font-size: clamp(4rem,9.3vw,5.5rem); }
+      .blueprint { padding: 1rem .7rem .35rem; }
+      .build-caption { padding: .8rem 1rem; }
+      .case-main { gap: 1.4rem; }
+      .background { gap: 2.5rem; }
+      .skill-row { grid-template-columns: 1fr; gap: .18rem; }
+    }
+    @media (max-width: 44rem) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .nav-bar { min-height: 3.9rem; gap: .5rem; }
+      .nav-links { gap: .92rem; }
+      .nav-links a { font-size: .85rem; }
+      .nav-links .nav-contact { border: 0; padding: .4rem 0; }
+      .nav-contact .envelope { display: none; }
+      .brand { gap: .48rem; }
+      .hero { grid-template-columns: minmax(0,1fr); padding-block: 2.4rem; gap: 2rem; }
+      h1 { font-size: clamp(3.05rem,10.8vw,4.65rem); letter-spacing: -.072em; line-height: 1; }
+      h1 span { display: inline; }
+      .intro { margin-top: .9rem; }
+      .actions { margin-top: 1.1rem; }
+      .build { width: 100%; max-width: 32rem; }
+      .diagram { max-width: 24rem; margin-top: .35rem; }
+      .build-caption { padding: .75rem 1rem; }
+      .case-main, .secondary, .archive li, .background, .contact-inner { grid-template-columns: minmax(0,1fr); }
+      .case-main { padding: 1.35rem; gap: 1.6rem; }
+      .feature h3 { font-size: clamp(2.1rem,7vw,3rem); }
+      .engineering summary, .engineering .decision { padding-inline: 1.35rem; }
+      .secondary { gap: .85rem; padding-block: 1.8rem; }
+      .archive li { gap: .35rem; }
+      .job { grid-template-columns: minmax(0,1fr); gap: .45rem; }
+      .background { gap: 2.5rem; }
+      .skill-row { grid-template-columns: 1fr 1.6fr; gap: 1rem; }
+      .contact-inner { gap: 1.3rem; }
+      .contact-more { justify-self: start; }
+    }
+    @media (max-width: 32rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav-bar { flex-wrap: wrap; padding-top: .7rem; gap: .2rem; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      .nav-links a, .nav-links .nav-contact { padding: .6rem .1rem; }
+      .project-heading { gap: .7rem; flex-wrap: wrap; }
+      .project-heading h2 { font-size: clamp(1.85rem,7vw,2.2rem); }
+      .profile { font-size: .79rem; }
+      .profile .code-icon { display: none; }
+      .stage { font-size: .76rem; }
+      .button { padding-inline: .84rem; }
+      .skill-row { grid-template-columns: 1fr; gap: .2rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .button, .nav-links a { transition: background-color .14s ease, color .14s ease; }
+    }
+    @media print {
+      :root { --paper: white; }
+      .wrap { width: 100%; }
+      .skip, .nav-links, .actions, .profile { display: none; }
+      .hero { padding-block: 1rem; }
+      .section, .contact { margin-top: 1.5rem; }
+      .feature { color: #222; background: white; }
+      .feature-copy, .result dt, .feature .label, .engineering summary, .decision { color: #333; }
+      .workflow { print-color-adjust: exact; -webkit-print-color-adjust: exact; color: white; }
+      h2, h3, .job .dates { break-after: avoid; }
+      .job, .secondary { break-inside: avoid; }
+    }
+  </style>
 </head>
-<body class="bg-[#070b14] text-slate-300 min-h-screen">
-
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#070b14]/90 backdrop-blur-md border-b border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-2 group">
-        <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center group-hover:bg-cyan-400/20 transition-colors">
-          <span class="text-cyan-400 font-bold text-sm font-mono">AH</span>
-        </div>
-        <span class="text-slate-300 font-medium text-sm hidden sm:block">Arkan Hussain</span>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head" id="top">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="Arkan Hussain, home">
+        <span class="brand-icon" aria-hidden="true"><span class="brand-stack"><i></i><i></i><i></i></span></span>
+        Arkan Hussain
       </a>
-      <div class="hidden md:flex items-center gap-1 text-sm font-medium">
-        <a href="#about" class="px-4 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">About</a>
-        <a href="#skills" class="px-4 py-2 rounded-lg text-cyan-400 bg-cyan-400/10">Skills</a>
-        <a href="#projects" class="px-4 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">Projects</a>
-        <a href="#experience" class="px-4 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">Experience</a>
-        <a href="#contact" class="px-4 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">Contact</a>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="mailto:mr.arkan2004@gmail.com" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-400 text-[#070b14] text-sm font-semibold hover:bg-cyan-300 transition-colors">Hire Me</a>
-        <button id="menu-btn" class="md:hidden text-slate-400 hover:text-slate-200 p-2" aria-label="Toggle menu" aria-expanded="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
-        </button>
-      </div>
+      <nav aria-label="Main navigation" class="nav-links">
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+        <a class="nav-contact" href="#contact"><span class="envelope" aria-hidden="true"></span>Contact</a>
+      </nav>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/60 bg-[#070b14]/95 px-6 py-4 space-y-1 text-sm font-medium">
-      <a href="#about" class="block px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">About</a>
-      <a href="#skills" class="block px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">Skills</a>
-      <a href="#projects" class="block px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">Projects</a>
-      <a href="#experience" class="block px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">Experience</a>
-      <a href="#contact" class="block px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">Contact</a>
-      <a href="mailto:mr.arkan2004@gmail.com" class="block px-3 py-2 rounded-lg bg-cyan-400 text-[#070b14] font-semibold text-center mt-2">Hire Me</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-[#070b14]">
-    <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: linear-gradient(rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.06) 1px, transparent 1px); background-size: 60px 60px;"></div>
-    <div class="absolute top-20 right-0 w-[600px] h-[600px] rounded-full opacity-10 pointer-events-none" style="background: radial-gradient(circle, rgba(34,211,238,0.4) 0%, transparent 70%);"></div>
-    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-10 pointer-events-none" style="background: radial-gradient(circle, rgba(245,158,11,0.3) 0%, transparent 70%);"></div>
-
-    <div class="relative max-w-6xl mx-auto px-6 pt-28 pb-20 w-full">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-mono mb-8">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>Open to opportunities
-        </div>
-        <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold text-slate-100 leading-none tracking-tight mb-6">
-          Arkan<br><span class="text-slate-400">Hussain</span>
-        </h1>
-        <div class="text-xl md:text-2xl font-medium mb-6">
-          <span class="text-cyan-400" id="typewriter"></span><span class="animate-pulse ml-0.5">|</span>
-        </div>
-        <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl">
-          Building reliable data systems end to end — from production <span class="text-amber-400">Microsoft SQL Server</span> workflows to event-driven pipelines with <span class="text-amber-400">Kafka</span>, orchestration with <span class="text-amber-400">Airflow</span>, and analytics with <span class="text-amber-400">Spark, Power BI &amp; Tableau</span>.
-        </p>
-        <div class="flex flex-wrap gap-4 mb-12">
-          <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-400 text-[#070b14] font-semibold hover:bg-cyan-300 transition-colors shadow-lg shadow-cyan-400/20">
-            View Projects
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="mailto:mr.arkan2004@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-700 text-slate-300 font-semibold hover:border-slate-500 hover:text-slate-100 hover:bg-slate-800/40 transition-all">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-            Get in Touch
-          </a>
-        </div>
-        <div class="flex flex-wrap items-center gap-6 text-sm text-slate-500">
-          <a href="mailto:mr.arkan2004@gmail.com" class="flex items-center gap-2 hover:text-cyan-400 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-            mr.arkan2004@gmail.com
-          </a>
-          <span class="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +91 6390768401
-          </span>
-          <span class="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-            New Delhi, India
-          </span>
-          <a href="https://linkedin.com/in/arkanhussain" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-cyan-400 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            linkedin.com/in/arkanhussain
-          </a>
-          <a href="https://github.com/arkan-hussain" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-cyan-400 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            github.com/arkan-hussain
-          </a>
+  </header>
+  <main id="main" tabindex="-1" class="wrap">
+    <section class="hero" id="hero" aria-labelledby="name">
+      <div id="about">
+        <p class="label role">Data Engineer</p>
+        <h1 id="name">Arkan <span>Hussain</span></h1>
+        <p class="intro">I build pipelines that turn transport events into delay predictions and advisor submissions into validated records.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects"><span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>View projects</a>
+          <a class="button" href="./Arkan_DEC.pdf"><span class="file-icon" aria-hidden="true"></span>View resume</a>
         </div>
       </div>
-
-      <div class="hidden lg:block absolute right-16 top-1/2 -translate-y-1/2 w-72">
-        <div class="bg-[#0d1525]/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-5 shadow-2xl">
-          <div class="flex items-center gap-2 mb-4">
-            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-            <div class="w-3 h-3 rounded-full bg-amber-400/80"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-            <span class="ml-2 text-slate-500 text-xs font-mono">dag.py</span>
-          </div>
-          <div class="text-xs font-mono leading-6 space-y-0.5">
-            <div><span class="text-slate-500"># Transport delay prediction DAG</span></div>
-            <div><span class="text-cyan-400">from</span><span class="text-slate-300"> kafka </span><span class="text-cyan-400">import</span><span class="text-slate-300"> KafkaConsumer</span></div>
-            <div><span class="text-cyan-400">from</span><span class="text-slate-300"> airflow </span><span class="text-cyan-400">import</span><span class="text-slate-300"> DAG</span></div>
-            <div class="h-2"></div>
-            <div><span class="text-amber-400">consumer</span><span class="text-slate-300"> = KafkaConsumer(</span></div>
-            <div><span class="text-slate-300">    </span><span class="text-green-400">'transport_events'</span><span class="text-slate-300">,</span></div>
-            <div><span class="text-slate-300">    bootstrap_servers=</span><span class="text-green-400">'...'</span></div>
-            <div><span class="text-slate-300">)</span></div>
-          </div>
-          <div class="mt-4 pt-4 border-t border-slate-700/50">
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-500">Model R²</span>
-              <span class="flex items-center gap-1.5 text-green-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>0.918</span>
-            </div>
+      <figure class="build" aria-labelledby="build-title">
+        <div class="blueprint">
+          <p class="label drawing-label">Current build</p>
+          <div class="diagram" role="img" aria-label="FastAPI receives advisor submissions. A queue-based worker writes them to PostgreSQL.">
+            <img src="data:image/png;base64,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" width="1800" height="1024" alt="">
+            <span class="stage api" aria-hidden="true">FastAPI</span>
+            <span class="stage worker" aria-hidden="true">Queue worker</span>
+            <span class="stage db" aria-hidden="true">PostgreSQL</span>
           </div>
         </div>
+        <figcaption class="build-caption">
+          <strong id="build-title">Advisor onboarding pipeline</strong>
+          <span>Nysargik FPO Pvt. Ltd. · Intake flow built and tested</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="project-title">
+      <div class="project-heading">
+        <h2 id="project-title">Selected projects</h2>
+        <a class="profile" href="https://github.com/arkan-hussain"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>GitHub profile</a>
       </div>
-    </div>
-    <button onclick="document.getElementById('about').scrollIntoView()" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600 hover:text-slate-400 transition-colors" aria-label="Scroll to About">
-      <span class="text-xs font-mono tracking-widest uppercase">Scroll</span>
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-    </button>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="py-24 bg-[#070b14] relative">
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-16 reveal">
-        <span class="text-cyan-400 text-sm font-mono tracking-widest uppercase">About</span>
-        <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mt-2">Who I Am</h2>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-16 items-start">
-        <div class="reveal">
-          <p class="text-slate-300 text-lg leading-relaxed mb-8">
-            Data Engineering graduate with production experience in Microsoft SQL Server, complex SQL development, and query optimization for business-critical ERP systems — alongside hands-on work building event-driven streaming systems, orchestrated ELT/ETL pipelines with Python, PySpark, and Apache Airflow, and BI dashboards with Power BI and Tableau. Comfortable owning data end-to-end — modeling, ingestion, transformation, warehousing, and downstream analytics — with a focus on data quality, reliability, and reproducible deployment.
-          </p>
-          <div class="grid grid-cols-2 gap-3 mb-8">
-            <div class="flex flex-col gap-0.5">
-              <span class="text-slate-500 text-xs uppercase tracking-wider font-mono">University</span>
-              <span class="text-slate-200 text-sm font-medium">Jamia Hamdard University</span>
-            </div>
-            <div class="flex flex-col gap-0.5">
-              <span class="text-slate-500 text-xs uppercase tracking-wider font-mono">Degree</span>
-              <span class="text-slate-200 text-sm font-medium">B.Tech CSE</span>
-            </div>
-            <div class="flex flex-col gap-0.5">
-              <span class="text-slate-500 text-xs uppercase tracking-wider font-mono">Batch</span>
-              <span class="text-slate-200 text-sm font-medium">2022 – 2026</span>
-            </div>
-            <div class="flex flex-col gap-0.5">
-              <span class="text-slate-500 text-xs uppercase tracking-wider font-mono">Location</span>
-              <span class="text-slate-200 text-sm font-medium">New Delhi, India</span>
-            </div>
+      <article class="feature" aria-labelledby="transport-title">
+        <div class="case-main">
+          <div>
+            <p class="label flag">Featured project</p>
+            <h3 id="transport-title">Real-time transport delay prediction</h3>
+            <p class="feature-copy">Transport events can arrive more than once. I built a streaming pipeline that predicts delays and uses incremental upserts to keep repeated events from creating duplicate predictions.</p>
+            <dl class="results">
+              <div class="result"><dt>Events processed</dt><dd>10,000+</dd></div>
+              <div class="result"><dt>Mean absolute error</dt><dd>2.19 min</dd></div>
+            </dl>
           </div>
-          <div class="flex flex-wrap gap-4">
-            <a href="mailto:mr.arkan2004@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0d1525] border border-slate-700/60 text-slate-300 text-sm hover:border-cyan-400/40 hover:text-cyan-400 transition-all">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-              mr.arkan2004@gmail.com
-            </a>
-            <a href="https://github.com/arkan-hussain" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0d1525] border border-slate-700/60 text-slate-300 text-sm hover:border-cyan-400/40 hover:text-cyan-400 transition-all">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              github.com/arkan-hussain
-            </a>
-            <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0d1525] border border-slate-700/60 text-slate-300 text-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              New Delhi, India
-            </div>
-          </div>
+          <figure class="workflow">
+            <figcaption>Airflow workflow</figcaption>
+            <ol class="flow">
+              <li><span class="node" aria-hidden="true"><i class="stream-icon"></i></span><span><strong>Kafka ingestion</strong><small>Transport events · at-least-once delivery</small></span></li>
+              <li><span class="node" aria-hidden="true"><i class="cpu"></i></span><span><strong>Features &amp; inference</strong><small>Shared feature statistics · HistGradientBoosting</small></span></li>
+              <li><span class="node" aria-hidden="true"><i class="disk"></i></span><span><strong>PostgreSQL</strong><small>Incremental upserts of delay predictions</small></span></li>
+            </ol>
+          </figure>
         </div>
-        <div class="space-y-6 reveal">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-5 text-center hover:border-cyan-400/20 transition-colors">
-              <div class="text-3xl font-bold text-cyan-400 mb-1">5</div>
-              <div class="text-slate-400 text-sm">Projects Built</div>
-            </div>
-            <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-5 text-center hover:border-cyan-400/20 transition-colors">
-              <div class="text-3xl font-bold text-cyan-400 mb-1">2</div>
-              <div class="text-slate-400 text-sm">Professional Roles</div>
-            </div>
-            <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-5 text-center hover:border-cyan-400/20 transition-colors">
-              <div class="text-3xl font-bold text-cyan-400 mb-1">3+</div>
-              <div class="text-slate-400 text-sm">Years Coding</div>
-            </div>
-            <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-5 text-center hover:border-cyan-400/20 transition-colors">
-              <div class="text-3xl font-bold text-cyan-400 mb-1">25+</div>
-              <div class="text-slate-400 text-sm">Technologies</div>
-            </div>
+        <details class="expand engineering">
+          <summary><span>Engineering decisions</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="decision">
+            <p>I shared feature statistics between training and inference so both stages transform inputs consistently. Airflow DAGs coordinate ingestion, feature engineering, and inference, and I packaged the pipeline with Docker.</p>
+            <p>The delay model achieved an R² of 0.918. Its mean absolute error was 2.19 minutes, the average size of a prediction error.</p>
           </div>
-          <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-cyan-400/20 transition-colors">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-              </div>
-              <div>
-                <div class="text-slate-100 font-semibold mb-1">Jamia Hamdard University</div>
-                <div class="text-slate-400 text-sm mb-2">B.Tech – Computer Science &amp; Engineering · CGPA 8.01</div>
-                <div class="flex items-center gap-3">
-                  <span class="text-xs text-slate-500 font-mono">2022 – 2026</span>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-400/10 border border-green-400/20 text-green-400 text-xs">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                    Graduated
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="py-24 bg-[#0a0f1e] relative">
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-16 reveal">
-        <span class="text-cyan-400 text-sm font-mono tracking-widest uppercase">Skills</span>
-        <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mt-2">Tech Stack</h2>
-        <p class="text-slate-400 mt-3 max-w-xl">Technologies and tools I use across SQL Server production systems, data pipelines, and BI dashboards.</p>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-slate-700/80 transition-all hover:shadow-lg hover:shadow-black/20 hover:-translate-y-1 reveal">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
-            </div>
-            <h3 class="text-slate-200 font-semibold text-sm">Data Engineering</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-cyan-500/10 border-cyan-500/20 text-cyan-400">ETL/ELT Pipelines</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-orange-500/10 border-orange-500/20 text-orange-400">PySpark</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-orange-500/10 border-orange-500/20 text-orange-400">Apache Spark</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-teal-500/10 border-teal-500/20 text-teal-400">Apache Airflow</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Apache Kafka</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">dbt</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-sky-500/10 border-sky-500/20 text-sky-400">Docker</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Incremental &amp; Batch Loading</span>
-          </div>
-        </div>
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-slate-700/80 transition-all hover:shadow-lg hover:shadow-black/20 hover:-translate-y-1 reveal">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            </div>
-            <h3 class="text-slate-200 font-semibold text-sm">Databases</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-red-500/10 border-red-500/20 text-red-400">Microsoft SQL Server</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-indigo-500/10 border-indigo-500/20 text-indigo-400">PostgreSQL</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Query Optimization</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Indexing</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">CTEs &amp; Window Functions</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Joins</span>
-          </div>
-        </div>
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-slate-700/80 transition-all hover:shadow-lg hover:shadow-black/20 hover:-translate-y-1 reveal">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-            </div>
-            <h3 class="text-slate-200 font-semibold text-sm">Programming</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-blue-500/10 border-blue-500/20 text-blue-400">Python</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-green-500/10 border-green-500/20 text-green-400">Pandas</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-cyan-500/10 border-cyan-500/20 text-cyan-400">NumPy</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-orange-500/10 border-orange-500/20 text-orange-400">Scikit-learn</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">SQL (T-SQL)</span>
-          </div>
-        </div>
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-slate-700/80 transition-all hover:shadow-lg hover:shadow-black/20 hover:-translate-y-1 reveal">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
-            </div>
-            <h3 class="text-slate-200 font-semibold text-sm">Data Modeling</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Dimensional Modeling</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Star Schema Design</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Fact/Dimension Tables</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Normalization</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Schema Validation</span>
-          </div>
-        </div>
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-slate-700/80 transition-all hover:shadow-lg hover:shadow-black/20 hover:-translate-y-1 reveal">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="6" width="4" height="14"/><rect x="17" y="9" width="4" height="11"/></svg>
-            </div>
-            <h3 class="text-slate-200 font-semibold text-sm">Analytics &amp; BI</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Advanced SQL</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-yellow-500/10 border-yellow-500/20 text-yellow-400">Power BI</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-orange-500/10 border-orange-500/20 text-orange-400">Tableau</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-yellow-500/10 border-yellow-500/20 text-yellow-400">DAX</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-green-500/10 border-green-500/20 text-green-400">Excel</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-green-500/10 border-green-500/20 text-green-400">Google Sheets</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Stakeholder Reporting</span>
-          </div>
-        </div>
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-xl p-6 hover:border-slate-700/80 transition-all hover:shadow-lg hover:shadow-black/20 hover:-translate-y-1 reveal">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
-            </div>
-            <h3 class="text-slate-200 font-semibold text-sm">Governance &amp; Tools</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Data Quality</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Data Security &amp; Access Control</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">Idempotent Writes</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">At-Least-Once Delivery</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-orange-500/10 border-orange-500/20 text-orange-400">Git</span>
-            <span class="px-3 py-1.5 rounded-lg border text-xs font-mono font-medium hover:scale-105 transition-transform bg-slate-700/30 border-slate-600/30 text-slate-300">GitHub</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="py-24 bg-[#070b14] relative">
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-16 reveal">
-        <span class="text-cyan-400 text-sm font-mono tracking-widest uppercase">Work</span>
-        <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mt-2">Featured Projects</h2>
-        <p class="text-slate-400 mt-3 max-w-xl">Real-world data engineering, analytics, and ML projects I've built from scratch.</p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-
-        <!-- Project 1 -->
-        <div class="bg-[#0d1525] border rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-xl border-cyan-400/20 hover:border-cyan-400/40 hover:shadow-cyan-400/5 reveal">
-          <div class="h-1 w-full bg-gradient-to-r from-cyan-400/60 via-cyan-400/20 to-transparent"></div>
-          <div class="p-7 flex flex-col flex-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-400/10 border border-cyan-400/20">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full border bg-cyan-400/10 border-cyan-400/20 text-cyan-400">Data Engineering</span>
-            </div>
-            <h3 class="text-slate-100 font-bold text-xl mb-3 leading-tight">Real-Time Transport Delay Prediction Pipeline</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">Event-driven streaming pipeline that ingests transport events via Kafka and serves live delay predictions through an Airflow-orchestrated inference workflow.</p>
-            <ul class="mb-5 space-y-2.5 flex-1">
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Processed 10,000+ time-series events with fault-tolerant, at-least-once delivery ingestion via Kafka producers/consumers</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Engineered a shared feature statistics module to eliminate training-serving skew between training and real-time inference</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Orchestrated the ETL workflow end-to-end with Airflow DAGs, including incremental PostgreSQL upserts with duplicate prevention</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Applied HistGradientBoosting (R² 0.918, MAE 2.19 min, ROC-AUC 0.977) as a supporting ML layer for delay prediction</li>
-            </ul>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-blue-500/10 text-blue-400 border-blue-500/20">Python</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-cyan-500/10 text-cyan-400 border-cyan-500/20">Apache Kafka</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-teal-500/10 text-teal-400 border-teal-500/20">Airflow</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-sky-500/10 text-sky-400 border-sky-500/20">Docker</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-indigo-500/10 text-indigo-400 border-indigo-500/20">PostgreSQL</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-orange-500/10 text-orange-400 border-orange-500/20">Scikit-learn</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="bg-[#0d1525] border rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-xl border-amber-400/20 hover:border-amber-400/40 hover:shadow-amber-400/5 reveal">
-          <div class="h-1 w-full bg-gradient-to-r from-amber-400/60 via-amber-400/20 to-transparent"></div>
-          <div class="p-7 flex flex-col flex-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-400/10 border border-amber-400/20">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full border bg-amber-400/10 border-amber-400/20 text-amber-400">Data Engineering</span>
-            </div>
-            <h3 class="text-slate-100 font-bold text-xl mb-3 leading-tight">Uber Trip Data Engineering Pipeline (ETL/ELT)</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">Scalable ETL/ELT pipeline that extracts, transforms, and loads over a million NYC Uber trip records into a normalized analytical warehouse.</p>
-            <ul class="mb-5 space-y-2.5 flex-1">
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Built a scalable ETL/ELT pipeline extracting, transforming, and loading 1M+ NYC Uber trip records into a PostgreSQL analytical warehouse</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Used PySpark for large-scale transformation — cleaning, joins, aggregations, and feature engineering — reducing processing time versus a traditional Pandas workflow</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Designed a normalized dimensional star schema (fact/dimension tables) with dbt; Airflow DAGs orchestrated batch/incremental loading and automated data quality checks</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Powered Power BI and Tableau dashboards for trip demand, revenue trends, and peak-hour analysis on top of the warehouse</li>
-            </ul>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-orange-500/10 text-orange-400 border-orange-500/20">Apache Spark (PySpark)</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-teal-500/10 text-teal-400 border-teal-500/20">Airflow</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-indigo-500/10 text-indigo-400 border-indigo-500/20">PostgreSQL</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-slate-500/10 text-slate-300 border-slate-500/20">dbt</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-sky-500/10 text-sky-400 border-sky-500/20">Docker</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-yellow-500/10 text-yellow-400 border-yellow-500/20">Power BI</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-orange-500/10 text-orange-400 border-orange-500/20">Tableau</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-blue-500/10 text-blue-400 border-blue-500/20">Python</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="bg-[#0d1525] border rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-xl border-cyan-400/20 hover:border-cyan-400/40 hover:shadow-cyan-400/5 reveal">
-          <div class="h-1 w-full bg-gradient-to-r from-cyan-400/60 via-cyan-400/20 to-transparent"></div>
-          <div class="p-7 flex flex-col flex-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-400/10 border border-cyan-400/20">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="6" width="4" height="14"/><rect x="17" y="9" width="4" height="11"/></svg>
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full border bg-cyan-400/10 border-cyan-400/20 text-cyan-400">Data Analytics</span>
-            </div>
-            <h3 class="text-slate-100 font-bold text-xl mb-3 leading-tight">E-commerce Sales Analytics Dashboard</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">Power BI and Tableau dashboards tracking revenue, orders, and customer behavior for a D2C health &amp; nutrition brand.</p>
-            <ul class="mb-5 space-y-2.5 flex-1">
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Built Power BI and Tableau dashboards tracking revenue, order volume, customer acquisition, and repeat-purchase rate</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Wrote advanced SQL to join, aggregate, and clean raw transactional data across orders, products, and customers</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Modeled KPIs — conversion rate, AOV, category sales — in Google Sheets for consistent stakeholder reporting</li>
-            </ul>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-yellow-500/10 text-yellow-400 border-yellow-500/20">Power BI</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-orange-500/10 text-orange-400 border-orange-500/20">Tableau</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-slate-500/10 text-slate-300 border-slate-500/20">SQL</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-green-500/10 text-green-400 border-green-500/20">Google Sheets</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="bg-[#0d1525] border rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-xl border-amber-400/20 hover:border-amber-400/40 hover:shadow-amber-400/5 reveal">
-          <div class="h-1 w-full bg-gradient-to-r from-amber-400/60 via-amber-400/20 to-transparent"></div>
-          <div class="p-7 flex flex-col flex-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-400/10 border border-amber-400/20">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full border bg-amber-400/10 border-amber-400/20 text-amber-400">Data Analytics</span>
-            </div>
-            <h3 class="text-slate-100 font-bold text-xl mb-3 leading-tight">End-to-End Travel Analytics Pipeline</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">ETL pipeline turning raw travel and event data into an interactive Streamlit dashboard with real-time filtering.</p>
-            <ul class="mb-5 space-y-2.5 flex-1">
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Designed an end-to-end ETL pipeline ingesting travel and event CSV data, applying cleaning, transformation, and validation with Pandas</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Loaded processed data into a Streamlit dashboard with real-time bar, line, and pie charts plus interactive filters</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Surfaced insights on city popularity, event trends, and ticket pricing for stakeholders</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-amber-400"></span>Simulated 1,000+ row synthetic datasets to test pipeline scalability and validation logic</li>
-            </ul>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-blue-500/10 text-blue-400 border-blue-500/20">Python</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-green-500/10 text-green-400 border-green-500/20">Pandas</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-indigo-500/10 text-indigo-400 border-indigo-500/20">SQLite</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-slate-500/10 text-slate-300 border-slate-500/20">SQLAlchemy</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-sky-500/10 text-sky-400 border-sky-500/20">Streamlit</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="bg-[#0d1525] border rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-xl border-cyan-400/20 hover:border-cyan-400/40 hover:shadow-cyan-400/5 reveal">
-          <div class="h-1 w-full bg-gradient-to-r from-cyan-400/60 via-cyan-400/20 to-transparent"></div>
-          <div class="p-7 flex flex-col flex-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-400/10 border border-cyan-400/20">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full border bg-cyan-400/10 border-cyan-400/20 text-cyan-400">Machine Learning</span>
-            </div>
-            <h3 class="text-slate-100 font-bold text-xl mb-3 leading-tight">Flipkart Reviews Sentiment Analysis</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">NLP sentiment classification pipeline benchmarking multiple ML classifiers on 200K+ real product reviews.</p>
-            <ul class="mb-5 space-y-2.5 flex-1">
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Built an NLP sentiment classification pipeline on 205,045 Flipkart reviews using TF-IDF and Bag-of-Words feature extraction</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Trained and compared Logistic Regression, Naive Bayes, and SVM classifiers — SVM achieved 91% accuracy</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Handled class imbalance (81% positive reviews) and improved neutral-class recall to 42% through preprocessing and tuning</li>
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-cyan-400"></span>Visualized model performance and sentiment trends using confusion matrices and word clouds</li>
-            </ul>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-blue-500/10 text-blue-400 border-blue-500/20">Python</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-orange-500/10 text-orange-400 border-orange-500/20">Scikit-learn</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-slate-500/10 text-slate-300 border-slate-500/20">NLTK</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-green-500/10 text-green-400 border-green-500/20">Pandas</span>
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-mono bg-pink-500/10 text-pink-400 border-pink-500/20">Matplotlib</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE & EDUCATION -->
-  <section id="experience" class="py-24 bg-[#0a0f1e] relative">
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-16 reveal">
-        <span class="text-cyan-400 text-sm font-mono tracking-widest uppercase">Journey</span>
-        <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mt-2">Experience &amp; Education</h2>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-12">
-
-        <div class="reveal">
-          <h3 class="flex items-center gap-2 text-slate-300 font-semibold text-sm uppercase tracking-wider mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
-            Work Experience
-          </h3>
-          <div class="space-y-5 mb-12">
-            <div class="bg-[#0d1525] border border-slate-800/60 rounded-2xl p-7 hover:border-slate-700/80 transition-all">
-              <div class="flex items-start justify-between mb-5 flex-wrap gap-3">
-                <div class="flex items-start gap-4">
-                  <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
-                  </div>
-                  <div>
-                    <h3 class="text-slate-100 font-bold text-lg">Software Developer Trainee</h3>
-                    <div class="text-cyan-400 font-medium text-sm mt-0.5">Hotspot Retail Private Limited</div>
-                  </div>
-                </div>
-                <div class="flex flex-col items-end gap-1">
-                  <span class="flex items-center gap-1.5 text-xs text-slate-500 font-mono">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-                    Jul 2026 – Present
-                  </span>
-                  <span class="mt-1 inline-flex px-2 py-0.5 rounded-full bg-green-400/10 border border-green-400/20 text-green-400 text-xs font-mono">Current</span>
-                </div>
-              </div>
-              <p class="text-slate-400 text-sm mb-4 leading-relaxed">Managing SQL Server data operations and ERP workflows for a large-scale e-commerce platform.</p>
-              <ul class="space-y-2.5">
-                <li class="flex items-start gap-3 text-slate-300 text-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  Support and maintain business-critical data operations in Microsoft SQL Server for a large-scale e-commerce ERP platform across multiple retail stores
-                </li>
-                <li class="flex items-start gap-3 text-slate-300 text-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  Design, execute, and optimize complex SQL queries (joins, CTEs, indexing, query tuning) to resolve data issues and support cross-functional data workflows
-                </li>
-                <li class="flex items-start gap-3 text-slate-300 text-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  Troubleshoot production database and data flow issues, ensuring data accuracy and reliability across ERP-driven business processes
-                </li>
-              </ul>
-            </div>
-
-            <div class="bg-[#0d1525] border border-slate-800/60 rounded-2xl p-7 hover:border-slate-700/80 transition-all">
-              <div class="flex items-start justify-between mb-5 flex-wrap gap-3">
-                <div class="flex items-start gap-4">
-                  <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
-                  </div>
-                  <div>
-                    <h3 class="text-slate-100 font-bold text-lg">Data &amp; Backend Intern</h3>
-                    <div class="text-cyan-400 font-medium text-sm mt-0.5">Pizeonfly Pvt. Ltd.</div>
-                  </div>
-                </div>
-                <div class="flex flex-col items-end gap-1">
-                  <span class="flex items-center gap-1.5 text-xs text-slate-500 font-mono">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-                    Sep 2024 – Oct 2024
-                  </span>
-                  <span class="flex items-center gap-1.5 text-xs text-slate-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                    Remote
-                  </span>
-                  <span class="mt-1 inline-flex px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-mono">Internship</span>
-                </div>
-              </div>
-              <p class="text-slate-400 text-sm mb-4 leading-relaxed">Strengthened data integrity and validation for payment systems in a fintech product.</p>
-              <ul class="space-y-2.5">
-                <li class="flex items-start gap-3 text-slate-300 text-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  Developed SQL queries for payment auditing and BIN-based issuer verification, strengthening transactional data quality and validation accuracy
-                </li>
-                <li class="flex items-start gap-3 text-slate-300 text-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  Automated backend data validation workflows with standardized rules and audit logging, reducing inconsistent records reaching downstream systems
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <h3 class="flex items-center gap-2 text-slate-300 font-semibold text-sm uppercase tracking-wider mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
-            Extracurricular
-          </h3>
-          <div class="flex gap-4">
-            <div class="flex flex-col items-center gap-1 pt-1">
-              <div class="w-3 h-3 rounded-full border-2 flex-shrink-0 mt-1.5 bg-slate-500 border-slate-400/40"></div>
-            </div>
-            <div class="pb-6">
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <h4 class="text-slate-200 font-semibold text-sm">Event Management Freelancer</h4>
-                <span class="text-xs text-slate-500 font-mono">Dec 2023 – Present</span>
-              </div>
-              <p class="text-slate-400 text-sm leading-relaxed">Coordinated logistics and technical operations across 200+ corporate and cultural events, collaborating with teams of up to 15 volunteers. Managed vendor coordination, scheduling, and budget tracking using Google Sheets, and supported execution for a cumulative audience of 20,000+ attendees.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <h3 class="flex items-center gap-2 text-slate-300 font-semibold text-sm uppercase tracking-wider mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-            Education
-          </h3>
-          <div class="bg-[#0d1525] border border-slate-800/60 rounded-2xl p-7 hover:border-slate-700/80 transition-all">
-            <div class="flex items-start gap-4">
-              <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start justify-between flex-wrap gap-2">
-                  <div>
-                    <h3 class="text-slate-100 font-bold text-lg">Jamia Hamdard University</h3>
-                    <div class="text-amber-400 font-medium text-sm mt-0.5">B.Tech — Computer Science &amp; Engineering</div>
-                  </div>
-                  <div class="flex flex-col items-end gap-1">
-                    <span class="text-xs text-slate-500 font-mono">2022 – 2026</span>
-                    <span class="inline-flex px-2 py-0.5 rounded-full bg-green-400/10 border border-green-400/20 text-green-400 text-xs">Graduated</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 mt-3 text-slate-500 text-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                  New Delhi, India
-                </div>
-                <div class="mt-3 inline-flex px-2.5 py-1 rounded-lg bg-[#111e35] border border-slate-700/60 text-slate-300 text-xs font-mono">CGPA: 8.01</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="py-24 bg-[#070b14] relative">
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-16 reveal">
-        <span class="text-cyan-400 text-sm font-mono tracking-widest uppercase">Contact</span>
-        <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mt-2">Get In Touch</h2>
-        <p class="text-slate-400 mt-3 max-w-xl">Interested in collaborating or have an opportunity to share? I'd love to hear from you.</p>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-12">
-        <div class="space-y-4 reveal">
-          <a href="mailto:mr.arkan2004@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-[#111e35]/60 border border-slate-800/60 hover:border-slate-700 hover:bg-[#111e35] transition-all group">
-            <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-400/15 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-500 text-xs uppercase tracking-wider font-mono mb-0.5">Email</div>
-              <div class="text-slate-200 text-sm font-medium">mr.arkan2004@gmail.com</div>
-            </div>
-          </a>
-          <a href="tel:+916390768401" class="flex items-center gap-4 p-4 rounded-xl bg-[#111e35]/60 border border-slate-800/60 hover:border-slate-700 hover:bg-[#111e35] transition-all group">
-            <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-400/15 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-500 text-xs uppercase tracking-wider font-mono mb-0.5">Phone</div>
-              <div class="text-slate-200 text-sm font-medium">+91 6390768401</div>
-            </div>
-          </a>
-          <a href="https://linkedin.com/in/arkanhussain" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-xl bg-[#111e35]/60 border border-slate-800/60 hover:border-slate-700 hover:bg-[#111e35] transition-all group">
-            <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-400/15 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-500 text-xs uppercase tracking-wider font-mono mb-0.5">LinkedIn</div>
-              <div class="text-slate-200 text-sm font-medium">linkedin.com/in/arkanhussain</div>
-            </div>
-          </a>
-          <a href="https://github.com/arkan-hussain" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-xl bg-[#111e35]/60 border border-slate-800/60 hover:border-slate-700 hover:bg-[#111e35] transition-all group">
-            <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-400/15 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-500 text-xs uppercase tracking-wider font-mono mb-0.5">GitHub</div>
-              <div class="text-slate-200 text-sm font-medium">github.com/arkan-hussain</div>
-            </div>
-          </a>
-          <div class="flex items-center gap-4 p-4 rounded-xl bg-[#111e35]/60 border border-slate-800/60">
-            <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-500 text-xs uppercase tracking-wider font-mono mb-0.5">Location</div>
-              <div class="text-slate-200 text-sm font-medium">New Delhi, India</div>
-            </div>
-          </div>
-
-          <div class="mt-8 p-6 rounded-xl bg-[#0d1525] border border-cyan-400/10">
-            <p class="text-slate-400 text-sm leading-relaxed">I recently completed my B.Tech and I'm actively looking for <span class="text-cyan-400 font-medium">Data Engineering</span> and <span class="text-cyan-400 font-medium">Data Analytics</span> internship/full-time opportunities. If you have a role that might be a good fit, let's connect!</p>
-          </div>
-        </div>
-
-        <div class="bg-[#0d1525] border border-slate-800/60 rounded-2xl p-8 reveal">
-          <form id="contact-form" class="space-y-5">
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div class="space-y-2">
-                <label for="name" class="text-slate-400 text-xs font-mono uppercase tracking-wider">Name</label>
-                <input id="name" name="name" required placeholder="Your name" class="w-full h-9 rounded-md border px-3 py-1 text-sm bg-[#111e35] border-slate-700/60 text-slate-200 placeholder:text-slate-600 focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/20 focus:outline-none">
-              </div>
-              <div class="space-y-2">
-                <label for="email" class="text-slate-400 text-xs font-mono uppercase tracking-wider">Email</label>
-                <input id="email" name="email" type="email" required placeholder="your@email.com" class="w-full h-9 rounded-md border px-3 py-1 text-sm bg-[#111e35] border-slate-700/60 text-slate-200 placeholder:text-slate-600 focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/20 focus:outline-none">
-              </div>
-            </div>
-            <div class="space-y-2">
-              <label for="subject" class="text-slate-400 text-xs font-mono uppercase tracking-wider">Subject</label>
-              <input id="subject" name="subject" required placeholder="What's this about?" class="w-full h-9 rounded-md border px-3 py-1 text-sm bg-[#111e35] border-slate-700/60 text-slate-200 placeholder:text-slate-600 focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/20 focus:outline-none">
-            </div>
-            <div class="space-y-2">
-              <label for="message" class="text-slate-400 text-xs font-mono uppercase tracking-wider">Message</label>
-              <textarea id="message" name="message" required rows="5" placeholder="Write your message here..." class="w-full rounded-md border px-3 py-2 text-sm bg-[#111e35] border-slate-700/60 text-slate-200 placeholder:text-slate-600 focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/20 focus:outline-none resize-none"></textarea>
-            </div>
-            <button type="submit" class="w-full h-10 rounded-md bg-cyan-400 text-[#070b14] font-semibold hover:bg-cyan-300 transition-colors flex items-center justify-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
-              Send Message
-            </button>
-            <p id="form-note" class="text-slate-500 text-xs text-center"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-[#040810] border-t border-slate-800/60 py-12">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid md:grid-cols-3 gap-10 mb-10">
+        </details>
+      </article>
+      <article class="secondary" aria-labelledby="uber-title">
+        <div><p class="label">Batch ELT</p><h3 id="uber-title">Uber trip data pipeline</h3></div>
         <div>
-          <div class="flex items-center gap-2 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
-              <span class="text-cyan-400 font-bold text-sm font-mono">AH</span>
-            </div>
-            <span class="text-slate-200 font-semibold">Arkan Hussain</span>
+          <p>To compare NYC trip demand by place and time, I loaded <strong>1M+ Uber trip records</strong> into PostgreSQL, cleaned and aggregated them with PySpark, and modeled a star schema in dbt. Airflow coordinates the batch loads and data quality checks. Power BI and Tableau dashboards show demand and peak hours.</p>
+          <p class="stack">PySpark · PostgreSQL · dbt · Airflow</p>
+        </div>
+      </article>
+      <details class="expand more">
+        <summary><strong>More projects</strong><span class="plus" aria-hidden="true"></span></summary>
+        <ul class="archive">
+          <li><h4>E-commerce sales analytics</h4><p>I joined orders, products, and customers in SQL, defined sales metrics in Google Sheets, and built Power BI and Tableau dashboards to track revenue and repeat purchases for a nutrition brand.</p></li>
+          <li><h4>Travel analytics pipeline</h4><p>I cleaned and validated travel and event CSVs with Pandas and built a filterable Streamlit dashboard to explore popular cities and ticket prices. I tested the pipeline with over 1,000 rows of synthetic data.</p></li>
+          <li><h4>Flipkart review sentiment</h4><p>I compared three classifiers on 205,045 product reviews using TF-IDF and bag-of-words features. The support vector machine achieved 91% accuracy on a dataset where 81% of reviews were positive.</p></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <article class="job current">
+        <p class="dates">Nov 2026 – Present</p>
+        <div>
+          <h3>Data Engineer</h3><p class="employer">Nysargik FPO Pvt. Ltd.</p>
+          <div class="job-copy">
+            <p>I’m building the advisor onboarding pipeline from scratch. I built and tested the intake flow end to end. FastAPI receives submissions, and a queue-based worker writes them to PostgreSQL.</p>
+            <ul>
+              <li>I profiled source data with Python and SQL to identify fields that needed cleanup and wrote the data dictionary that guided the schema design.</li>
+              <li>I designed a 38-table Data Vault 2.0 model and implemented it with versioned Alembic migrations, role-based access, and automated checks for expected tables and structures.</li>
+              <li>I implemented validation for 46 advisor categories with different submission requirements and added duplicate matching. I also built and tested the cleaning and encryption steps for incoming records.</li>
+            </ul>
           </div>
-          <p class="text-slate-500 text-sm leading-relaxed">Data Engineer &amp; Data Analyst building reliable, scalable data systems.</p>
         </div>
-        <div>
-          <h4 class="text-slate-400 text-xs uppercase tracking-widest font-mono mb-4">Navigation</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#about" class="text-slate-500 hover:text-cyan-400 transition-colors">About</a></li>
-            <li><a href="#skills" class="text-slate-500 hover:text-cyan-400 transition-colors">Skills</a></li>
-            <li><a href="#projects" class="text-slate-500 hover:text-cyan-400 transition-colors">Projects</a></li>
-            <li><a href="#experience" class="text-slate-500 hover:text-cyan-400 transition-colors">Experience</a></li>
-            <li><a href="#contact" class="text-slate-500 hover:text-cyan-400 transition-colors">Contact</a></li>
-          </ul>
+      </article>
+      <article class="job">
+        <p class="dates">Jul 2026</p>
+        <div><h3>Software Developer Trainee</h3><p class="employer">Hotspot Retail Private Limited</p>
+          <div class="job-copy"><p>I supported SQL Server operations for a retail ERP platform spanning 160+ stores. I used joins, CTEs, and indexing to tune T-SQL queries, resolve production data issues, and answer ERP data requests from teams across the business.</p></div>
         </div>
-        <div>
-          <h4 class="text-slate-400 text-xs uppercase tracking-widest font-mono mb-4">Contact</h4>
-          <ul class="space-y-3 text-sm">
-            <li><a href="mailto:mr.arkan2004@gmail.com" class="flex items-center gap-2 text-slate-500 hover:text-cyan-400 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-              mr.arkan2004@gmail.com
-            </a></li>
-            <li><a href="tel:+916390768401" class="flex items-center gap-2 text-slate-500 hover:text-slate-300 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              +91 6390768401
-            </a></li>
-            <li><a href="https://linkedin.com/in/arkanhussain" target="_blank" rel="noopener" class="flex items-center gap-2 text-slate-500 hover:text-cyan-400 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              linkedin.com/in/arkanhussain
-            </a></li>
-            <li><a href="https://github.com/arkan-hussain" target="_blank" rel="noopener" class="flex items-center gap-2 text-slate-500 hover:text-cyan-400 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              github.com/arkan-hussain
-            </a></li>
-          </ul>
+      </article>
+      <article class="job">
+        <p class="dates">Sep 2024 – Oct 2024</p>
+        <div><h3>Data &amp; Backend Intern</h3><p class="employer">Pizeonfly Pvt. Ltd.</p>
+          <div class="job-copy"><p>I wrote SQL for payment audits and implemented BIN-based issuer verification. I automated validation rules, error detection, and audit logging to reduce inconsistent payment records reaching downstream systems.</p></div>
         </div>
-      </div>
-      <div class="pt-8 border-t border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p class="text-slate-600 text-sm font-mono">&copy; <span id="year"></span> Arkan Hussain. All rights reserved.</p>
+      </article>
+      <article class="job">
+        <p class="dates">Dec 2023 – Feb 2026</p>
+        <div><h3>Event Operations Freelancer</h3><p class="employer">Independent</p>
+          <div class="job-copy"><p>I coordinated vendors, schedules, logistics, and budgets for 200+ corporate and cultural events, working with teams of up to 50.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section background">
+      <section class="skills" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <dl>
+          <div class="skill-row"><dt>Languages &amp; APIs</dt><dd>Python, SQL, T-SQL, FastAPI, Pandas, Polars, NumPy, scikit-learn</dd></div>
+          <div class="skill-row"><dt>Pipelines</dt><dd>Kafka, Airflow, PySpark, dbt, Prefect, batch and incremental loading</dd></div>
+          <div class="skill-row"><dt>Databases</dt><dd>PostgreSQL, Microsoft SQL Server, Alembic, SQLAlchemy, psycopg2, indexing and query tuning</dd></div>
+          <div class="skill-row"><dt>Modeling &amp; quality</dt><dd>Data Vault 2.0, dimensional modeling, data profiling, validation rules, duplicate detection, data dictionaries</dd></div>
+          <div class="skill-row"><dt>Tools &amp; BI</dt><dd>Docker, Git, GitHub, Linux, Power BI, Tableau, Excel</dd></div>
+        </dl>
+      </section>
+      <section class="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2><span class="dates">2022 – 2026</span>
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p>Jamia Hamdard University</p><p class="mono">CGPA 8.01</p>
+      </section>
+    </div>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div><h2>Get in touch</h2><a class="email" href="mailto:mr.arkan2004@gmail.com">mr.arkan2004@gmail.com</a></div>
+      <div class="contact-more">
+        <p class="located">New Delhi, India</p>
+        <div class="foot-links"><a href="tel:+916390768401">+91 6390768401</a><a href="https://linkedin.com/in/arkanhussain">LinkedIn</a><a href="https://github.com/arkan-hussain">GitHub</a></div>
       </div>
     </div>
   </footer>
-
-<script>
-  // Year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Mobile menu toggle
-  const menuBtn = document.getElementById('menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  menuBtn.addEventListener('click', () => {
-    const isHidden = mobileMenu.classList.toggle('hidden');
-    menuBtn.setAttribute('aria-expanded', String(!isHidden));
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-  // Typewriter effect
-  const roles = ["Data Engineer", "SQL Server & ETL Developer", "Data Analyst", "B.Tech CSE Graduate"];
-  let roleIndex = 0, charIndex = 0, deleting = false;
-  const el = document.getElementById('typewriter');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function typeEffect() {
-    const current = roles[roleIndex];
-    if (!deleting) {
-      el.textContent = current.substring(0, charIndex + 1);
-      charIndex++;
-      if (charIndex === current.length) {
-        deleting = true;
-        setTimeout(typeEffect, 1200);
-        return;
-      }
-    } else {
-      el.textContent = current.substring(0, charIndex - 1);
-      charIndex--;
-      if (charIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-      }
-    }
-    setTimeout(typeEffect, deleting ? 50 : 90);
-  }
-  if (prefersReduced) {
-    el.textContent = roles[0];
-  } else {
-    typeEffect();
-  }
-
-  // Scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(elm => io.observe(elm));
-
-  // Contact form -> mailto (no backend, static site)
-  document.getElementById('contact-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const subject = document.getElementById('subject').value.trim();
-    const message = document.getElementById('message').value.trim();
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.location.href = `mailto:mr.arkan2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    document.getElementById('form-note').textContent = "Opening your email app…";
-  });
-</script>
 </body>
 </html>
